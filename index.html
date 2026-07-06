@@ -60,7 +60,7 @@
             text-align: center;
             margin-bottom: 20px;
             position: relative;
-            padding-top: 50px; /* Espace pour le bouton Menu absolu */
+            padding-top: 50px;
         }
 
         header h1 {
@@ -186,7 +186,7 @@
             box-shadow: none;
         }
 
-        /* MODAL RESPONSIVE WOW */
+        /* MODAL RESPONSIVE */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -263,13 +263,96 @@
             text-align: center;
             font-size: 1.8rem;
             color: var(--primary);
-            margin-bottom: 20px;
+            margin-bottom: 12px;
             text-transform: uppercase;
             font-weight: 800;
             text-shadow: 0 0 10px var(--primary-glow);
         }
 
-        /* COMPACITÉ DES LIGNES JOUeurs SUR MOBILE */
+        /* --- MINI LIVE RANKING COMPACT SUR SMARTPHONE --- */
+        .live-leaderboard {
+            background: rgba(15, 21, 36, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+        }
+
+        .live-leaderboard-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .live-podium-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .live-rank-badge {
+            flex: 1;
+            min-width: 90px;
+            background: rgba(30, 38, 64, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 6px 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .live-rank-badge.rank-1 { border-color: rgba(255, 215, 0, 0.4); background: rgba(255, 215, 0, 0.05); }
+        .live-rank-badge.rank-1 .live-score { color: var(--gold); }
+        
+        .live-name {
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 65px;
+        }
+
+        .live-score {
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .btn-toggle-live {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .live-others-list {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .live-other-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #d1d5db;
+            padding: 2px 4px;
+        }
+
+        /* LIGNES DES JOUEURS */
         .player-row {
             background: rgba(15, 21, 36, 0.5);
             padding: 15px;
@@ -300,7 +383,6 @@
             border: 1px solid var(--border);
         }
 
-        /* DESIGN DE GRILLE FLUIDE PASSE-PARTOUT */
         .phase-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -392,7 +474,7 @@
             text-decoration: underline;
         }
 
-        /* HISTORIQUE OPTIMISÉ POUR DEFILEMENT TACTILE */
+        /* HISTORIQUE */
         .table-wrapper {
             overflow-x: auto;
             border-radius: 12px;
@@ -405,7 +487,7 @@
             border-collapse: collapse;
             text-align: center;
             background: rgba(15, 21, 36, 0.4);
-            min-width: 450px; /* Force le scroll horizontal propre si bcp de joueurs */
+            min-width: 450px;
         }
 
         th, td {
@@ -421,10 +503,10 @@
             text-transform: uppercase;
         }
 
-        /* --- CLASSEMENT RESPONSIVE / PODIUM MOBILE-FIRST --- */
+        /* PODIUM FINAL HORIZONTAL PC */
         .podium-container {
             display: flex;
-            flex-direction: column; /* Empilé par défaut sur Mobile */
+            flex-direction: column;
             gap: 12px;
             margin: 25px 0;
         }
@@ -450,7 +532,7 @@
             border-color: var(--gold);
             box-shadow: 0 0 20px rgba(255, 215, 0, 0.15), 0 8px 25px rgba(0,0,0,0.5);
             background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(15, 21, 36, 0.98) 100%);
-            padding: 20px; /* Plus grand */
+            padding: 20px;
         }
 
         .podium-card.silver { border-color: var(--silver); }
@@ -460,13 +542,10 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            min-width: 0; /* Évite les bugs d'overflow text */
+            min-width: 0;
         }
 
-        .podium-rank {
-            font-size: 2rem;
-        }
-
+        .podium-rank { font-size: 2rem; }
         .podium-name {
             font-size: 1.15rem;
             font-weight: 800;
@@ -483,7 +562,6 @@
             padding: 6px 12px;
             border-radius: 12px;
             font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.05);
             white-space: nowrap;
         }
         .gold .podium-score { background: rgba(255, 215, 0, 0.15); color: #fff; border-color: rgba(255, 215, 0, 0.25); }
@@ -503,23 +581,11 @@
             background: rgba(15, 21, 36, 0.4);
             border: 1px solid var(--border);
             border-radius: 10px;
-            font-size: 0.95rem;
-        }
-        
-        .runner-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
-        .runner-pos {
-            color: var(--text-muted);
-            font-weight: 800;
-            width: 24px;
-            font-size: 0.85rem;
-        }
+        .runner-info { display: flex; align-items: center; gap: 10px; }
+        .runner-pos { color: var(--text-muted); font-weight: 800; width: 24px; font-size: 0.85rem; }
 
-        /* RE-PASSAGE EN AFFICHAGE HORIZONTAL UNIQUEMENT SUR GRAND ÉCRAN PC */
         @media (min-width: 550px) {
             body { padding: 20px; }
             header { padding-top: 0; }
@@ -549,13 +615,8 @@
                 width: 100%;
                 text-align: center;
             }
-            .podium-name {
-                text-align: center;
-                width: 100%;
-            }
-            .modal-buttons {
-                flex-direction: row;
-            }
+            .podium-name { text-align: center; width: 100%; }
+            .modal-buttons { flex-direction: row; }
         }
     </style>
 </head>
@@ -581,6 +642,7 @@
         <p>Le carnet de scores interactif du capitaine</p>
     </header>
 
+    <!-- ÉCRAN 1 : CONFIGURATION -->
     <div id="setup-screen" class="card">
         <h2 style="margin-bottom: 20px; font-weight: 800; font-size: 1.4rem;">Configuration de la Flotte</h2>
         
@@ -593,8 +655,9 @@
         <div class="form-group">
             <label>Membres d'équipage (Joueurs)</label>
             <div id="player-inputs" class="player-input-list">
-                <input type="text" class="player-name-input" value="Pirate 1" placeholder="Nom du joueur">
-                <input type="text" class="player-name-input" value="Pirate 2" placeholder="Nom du joueur">
+                <input type="text" class="player-name-input" value="Barbossa" placeholder="Nom du joueur">
+                <input type="text" class="player-name-input" value="Jack" placeholder="Nom du joueur">
+                <input type="text" class="player-name-input" value="Elizabeth" placeholder="Nom du joueur">
             </div>
             <button type="button" class="btn btn-secondary" onclick="addPlayerField()">+ Recruter un pirate</button>
         </div>
@@ -610,20 +673,38 @@
         <button class="btn" onclick="handleStartNewGameClick()">Lancer la partie</button>
     </div>
 
+    <!-- ÉCRAN 2 : JEU AVEC APERÇU LIVE -->
     <div id="game-screen" class="card hidden">
         <div class="round-title">Manche <span id="current-round-num">1</span> / 10</div>
         
-        <div id="players-round-container">
+        <!-- APERÇU LIVE DU CLASSEMENT DURANT LA PARTIE -->
+        <div class="live-leaderboard">
+            <div class="live-leaderboard-title">
+                <span>📊 Classement en direct</span>
+                <button id="btn-toggle-others" class="btn-toggle-live hidden" onclick="toggleLiveOthers()">Afficher tout ▾</button>
             </div>
+            <div id="live-podium" class="live-podium-row">
+                <!-- Rempli en JS (Top 3) -->
+            </div>
+            <div id="live-others" class="live-others-list hidden">
+                <!-- Rempli en JS (Reste des joueurs si > 3) -->
+            </div>
+        </div>
+        
+        <div id="players-round-container">
+            <!-- Injecté par JS -->
+        </div>
 
         <button class="btn" onclick="validateRound()">Valider la manche ⚓</button>
     </div>
 
+    <!-- ÉCRAN 3 : CLASSEMENT ET FIN -->
     <div id="results-screen" class="card hidden">
         <h2 style="margin-top: 0; color: var(--primary); text-align: center; font-size: 1.8rem; text-transform: uppercase;">🏴‍☠️ Fin de la Piraterie ! 🏴‍☠️</h2>
         
         <div id="leaderboard-wrapper">
-            </div>
+            <!-- Injecté par JS -->
+        </div>
 
         <h3 style="margin-top: 30px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; text-transform: uppercase; font-size: 0.9rem; color: var(--text-muted);">Livre de bord des manches</h3>
         <div class="table-wrapper">
@@ -647,6 +728,7 @@
     let currentRound = 1;
     let config = {};
     let isGameActive = false;
+    let showAllLive = false;
 
     function addPlayerField() {
         const container = document.getElementById('player-inputs');
@@ -715,6 +797,7 @@
         players = [];
         currentRound = 1;
         isGameActive = true;
+        showAllLive = false;
         
         nameInputs.forEach((input, index) => {
             const name = input.value.trim() || `Pirate ${index + 1}`;
@@ -732,9 +815,7 @@
             return;
         }
 
-        config = {
-            scoreMode: document.getElementById('score-mode').value
-        };
+        config = { scoreMode: document.getElementById('score-mode').value };
 
         const header = document.getElementById('history-header');
         header.innerHTML = '<th>Manche</th>';
@@ -752,8 +833,57 @@
         setupRound();
     }
 
+    function updateLiveLeaderboard() {
+        const sorted = [...players].sort((a,b) => b.totalScore - a.totalScore);
+        const podiumContainer = document.getElementById('live-podium');
+        const othersContainer = document.getElementById('live-others');
+        const toggleBtn = document.getElementById('btn-toggle-others');
+        
+        podiumContainer.innerHTML = '';
+        othersContainer.innerHTML = '';
+
+        const medals = ['👑', '🥈', '🥉'];
+        const topCount = Math.min(3, sorted.length);
+
+        for(let i=0; i<topCount; i++) {
+            const p = sorted[i];
+            const item = document.createElement('div');
+            item.className = `live-rank-badge rank-${i+1}`;
+            item.innerHTML = `<span>${medals[i]} <span class="live-name">${p.name}</span></span> <span class="live-score">${p.totalScore}</span>`;
+            podiumContainer.appendChild(item);
+        }
+
+        if(sorted.length > 3) {
+            toggleBtn.classList.remove('hidden');
+            for(let i=3; i<sorted.length; i++) {
+                const p = sorted[i];
+                const div = document.createElement('div');
+                div.className = 'live-other-item';
+                div.innerHTML = `<span>#${i+1} ${p.name}</span> <b>${p.totalScore} pts</b>`;
+                othersContainer.appendChild(div);
+            }
+        } else {
+            toggleBtn.classList.add('hidden');
+        }
+    }
+
+    function toggleLiveOthers() {
+        const container = document.getElementById('live-others');
+        const btn = document.getElementById('btn-toggle-others');
+        showAllLive = !showAllLive;
+        if(showAllLive) {
+            container.classList.remove('hidden');
+            btn.innerText = "Masquer ▴";
+        } else {
+            container.classList.add('hidden');
+            btn.innerText = "Afficher tout ▾";
+        }
+    }
+
     function setupRound() {
         document.getElementById('current-round-num').innerText = currentRound;
+        updateLiveLeaderboard();
+        
         const container = document.getElementById('players-round-container');
         container.innerHTML = '';
 
@@ -800,10 +930,8 @@
         const el = document.getElementById(`${type}-val-${playerId}`);
         let current = parseInt(el.innerText) || 0;
         let next = current + delta;
-        
         if (next < 0) next = 0;
         if (next > currentRound) next = currentRound;
-        
         el.innerText = next;
     }
 
@@ -832,32 +960,20 @@
             let roundScore = 0;
 
             if (config.scoreMode === 'rascal') {
-                if (diff === 0) {
-                    roundScore = baseRoundValue + bonus;
-                } else if (diff === 1) {
-                    roundScore = Math.floor(baseRoundValue / 2);
-                } else {
-                    roundScore = 0;
-                }
+                if (diff === 0) roundScore = baseRoundValue + bonus;
+                else if (diff === 1) roundScore = Math.floor(baseRoundValue / 2);
+                else roundScore = 0;
             } else {
                 if (bid === 0) {
-                    if (tricks === 0) {
-                        roundScore = baseRoundValue + bonus;
-                    } else {
-                        roundScore = -baseRoundValue;
-                    }
+                    if (tricks === 0) roundScore = baseRoundValue + bonus;
+                    else roundScore = -baseRoundValue;
                 } else {
-                    if (bid === tricks) {
-                        roundScore = (bid * 20) + bonus;
-                    } else {
-                        roundScore = -diff * 10;
-                    }
+                    if (bid === tricks) roundScore = (bid * 20) + bonus;
+                    else roundScore = -diff * 10;
                 }
             }
-
             roundResults[player.id] = roundScore;
         });
-
         return roundResults;
     }
 
@@ -897,14 +1013,12 @@
 
         const classes = ['gold', 'silver', 'bronze'];
         const medals = ['🥇', '🥈', '🥉'];
-
         const topCount = Math.min(3, rankedPlayers.length);
         
         for (let i = 0; i < topCount; i++) {
             const player = rankedPlayers[i];
             const card = document.createElement('div');
             card.className = `podium-card ${classes[i]}`;
-            
             card.innerHTML = `
                 <div class="podium-left">
                     <span class="podium-rank">${medals[i]}</span>
@@ -919,7 +1033,6 @@
         if (rankedPlayers.length > 3) {
             const runnersList = document.createElement('div');
             runnersList.className = 'runners-list';
-
             for (let i = 3; i < rankedPlayers.length; i++) {
                 const player = rankedPlayers[i];
                 const item = document.createElement('div');
@@ -945,6 +1058,5 @@
         goHome();
     }
 </script>
-
 </body>
 </html>
